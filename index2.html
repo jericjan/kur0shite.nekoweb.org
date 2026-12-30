@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="https://unpkg.com/micromodal/dist/micromodal.min.js"></script>
+    <script src="https://u.widget.st/ar.js"></script>
+</head>
+<style>
+    /* ========= whiteboard ========== */
+    #whiteBoard {
+        position: absolute;
+        z-index: 0;
+    }
+
+    #blogBtn {
+        position: relative;
+        top: 26px;
+        left: 33px;
+        z-index: 1;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+
+    #blogBtn:has(~ #blog-map:hover) {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+    #creditsBtn {
+        position: relative;
+        top: 25px;
+        left: 19px;
+        z-index: 1;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+
+    #creditsBtn:has(~ #credits-map:hover) {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+    #atabookBtn {
+        position: relative;
+        top: 150px;
+        left: -454px;
+        z-index: 1;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #atabookBtn:has(~ #atabook-map:hover) {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+    #contactBtn {
+        position: relative;
+        top: 160px;
+        left: -449px;
+        z-index: 1;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #contactBtn:has(~ #contact-map:hover) {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+    /* ================ */
+
+    /* ============== MODALS ================= */
+    .modal {
+        display: none;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        color: white;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        margin: 0;
+        padding: 0;
+        z-index: 999;
+    }
+
+    .modal.is-open {
+        display: block;
+    }
+
+    .modal-close:before {
+        content: "\2715";
+    }
+
+    .modal-close {
+        width: 25px;
+        height: 25px;
+    }
+
+    .modal-bg {
+        position: absolute;
+        background-color: rgba(0, 0, 0, 0.301);
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-header {
+        display: inline;
+        margin: 0px 0px 20px 0px;
+    }
+
+    .modal-inner {
+        background-color: #202020;
+        width: 50vw;
+        padding: 32px;
+        border-radius: 19px;
+    }
+
+    .modal header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    /* ============ */
+</style>
+
+<body>
+    <div id="modal-credits" aria-hidden="true" class="modal">
+        <div tabindex="-1" class="modal-bg" data-micromodal-close>
+            <div role="dialog" class="modal-inner" aria-modal="true" aria-labelledby="modal-1-title">
+                <header>
+                    <h2 class="modal-header" id="modal-1-title" style="display: inline;">
+                        CREDITS!
+                    </h2>
+                    <button aria-label="Close modal" class="modal-close" data-micromodal-close></button>
+                </header>
+                <div id="modal-1-content">
+                    blabalbalalbabla
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-atabook" aria-hidden="true" class="modal">
+        <div tabindex="-1" class="modal-bg" data-micromodal-close>
+            <div role="dialog" class="modal-inner" aria-modal="true" aria-labelledby="modal-1-title">
+                <header>
+                    <h2 class="modal-header" id="modal-1-title" style="display: inline;">
+                        My Guestbook
+                    </h2>
+                    <button aria-label="Close modal" class="modal-close" data-micromodal-close></button>
+                </header>
+                <div id="modal-1-content">
+                    <iframe width="100%" height="600px" src="https://kur0shite.atabook.org/" title="Atabook"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-contact" aria-hidden="true" class="modal">
+        <div tabindex="-1" class="modal-bg" data-micromodal-close>
+            <div role="dialog" class="modal-inner" aria-modal="true" aria-labelledby="modal-1-title">
+                <header>
+                    <h2 class="modal-header" id="modal-1-title" style="display: inline;">
+                        Contact Me!
+                    </h2>
+                    <button aria-label="Close modal" class="modal-close" data-micromodal-close></button>
+                </header>
+                <div id="modal-1-content">
+                    <ws-widget type="contact" iid="39821">
+                        <form style="display: flex; flex-direction: column;">
+                          <input name="name" placeholder="Your name">
+                          <input type="email" name="email" placeholder="Your email">
+                          <textarea name="message" placeholder="Your message"></textarea>
+                          <button type="submit">Send</button>
+                        </form>
+                      </ws-widget>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris at mauris vulputate, eleifend nunc ac, rhoncus
+        arcu. Quisque vitae mauris placerat, viverra ipsum in, aliquet lorem. Ut urna diam, placerat ac libero ac,
+        feugiat pellentesque dui. Praesent tristique velit in feugiat cursus. Suspendisse potenti. Nulla posuere ante ut
+        aliquam blandit. Sed accumsan vulputate nisl at lobortis. Donec molestie venenatis felis at consequat.
+        <br><br>
+        Nulla eu pellentesque massa, eget ultrices erat. Proin aliquam tellus in enim egestas elementum. Nullam lacinia
+        semper purus, quis facilisis magna suscipit in. Nam facilisis vehicula urna. Sed vel risus metus. Proin cursus
+        nec ante a malesuada. Mauris faucibus tortor venenatis nunc fringilla semper. Mauris posuere vestibulum aliquet.
+        <br><br>
+        Morbi at mi felis. Sed euismod lectus quam, ut porttitor enim laoreet eget. Pellentesque non felis blandit,
+        elementum libero a, luctus nisl. Cras a sagittis purus, quis dignissim turpis. Praesent ac massa ligula. Morbi
+        auctor magna eu dolor efficitur maximus et eget massa. Morbi tempus sapien ligula, in rutrum mi vulputate eu.
+        Donec cursus iaculis lacus, eget feugiat nulla malesuada ut. Proin placerat, est quis lobortis venenatis, mauris
+        nulla lacinia leo, et accumsan nisl sem nec tortor. Integer in lorem augue. Suspendisse non ante eget nulla
+        lacinia tristique ut id odio. Vivamus viverra lorem eleifend ligula suscipit semper. Cras vitae facilisis
+        tortor, sit amet varius neque. Nulla sit amet massa urna. Cras sit amet orci eu odio pretium tincidunt.
+        Pellentesque magna ex, aliquam at pellentesque nec, pharetra sed lorem.
+        <br><br>
+        Mauris gravida aliquet ullamcorper. In tincidunt, purus non sagittis mollis, mauris augue aliquam erat, ut
+        pellentesque lorem eros ut felis. Quisque rutrum odio nibh, rhoncus scelerisque sem ullamcorper vel. Donec
+        consectetur rhoncus fringilla. Cras velit quam, dapibus id leo ut, interdum bibendum eros. Phasellus a consequat
+        turpis. Nullam tempus bibendum mi, non faucibus tellus suscipit et. Pellentesque habitant morbi tristique
+        senectus et netus et malesuada fames ac turpis egestas. Mauris id euismod sem. Vivamus mattis placerat mi, et
+        imperdiet sapien convallis facilisis. Curabitur eget nibh vitae dolor cursus varius ac quis urna. Donec orci
+        arcu, placerat at consectetur non, varius eu ligula.
+        <br><br>
+        Morbi dictum turpis a rhoncus fermentum. Phasellus sit amet massa a magna viverra iaculis id id velit. Proin
+        mollis feugiat nibh sed pretium. Aenean non orci nec dui cursus tempor. Sed molestie pretium erat, eget sodales
+        urna porttitor ornare. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis
+        egestas. Nunc ornare feugiat libero sit amet tempor. Aliquam at leo id enim viverra eleifend. Proin euismod leo
+        nunc, porta egestas lectus viverra a. Sed tincidunt vulputate eros non tempor.
+    </p>
+    <br><br>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris at mauris vulputate, eleifend nunc ac, rhoncus
+        arcu. Quisque vitae mauris placerat, viverra ipsum in, aliquet lorem. Ut urna diam, placerat ac libero ac,
+        feugiat pellentesque dui. Praesent tristique velit in feugiat cursus. Suspendisse potenti. Nulla posuere ante ut
+        aliquam blandit. Sed accumsan vulputate nisl at lobortis. Donec molestie venenatis felis at consequat.
+        <br><br>
+        Nulla eu pellentesque massa, eget ultrices erat. Proin aliquam tellus in enim egestas elementum. Nullam lacinia
+        semper purus, quis facilisis magna suscipit in. Nam facilisis vehicula urna. Sed vel risus metus. Proin cursus
+        nec ante a malesuada. Mauris faucibus tortor venenatis nunc fringilla semper. Mauris posuere vestibulum aliquet.
+        <br><br>
+        Morbi at mi felis. Sed euismod lectus quam, ut porttitor enim laoreet eget. Pellentesque non felis blandit,
+        elementum libero a, luctus nisl. Cras a sagittis purus, quis dignissim turpis. Praesent ac massa ligula. Morbi
+        auctor magna eu dolor efficitur maximus et eget massa. Morbi tempus sapien ligula, in rutrum mi vulputate eu.
+        Donec cursus iaculis lacus, eget feugiat nulla malesuada ut. Proin placerat, est quis lobortis venenatis, mauris
+        nulla lacinia leo, et accumsan nisl sem nec tortor. Integer in lorem augue. Suspendisse non ante eget nulla
+        lacinia tristique ut id odio. Vivamus viverra lorem eleifend ligula suscipit semper. Cras vitae facilisis
+        tortor, sit amet varius neque. Nulla sit amet massa urna. Cras sit amet orci eu odio pretium tincidunt.
+        Pellentesque magna ex, aliquam at pellentesque nec, pharetra sed lorem.
+        <br><br>
+        Mauris gravida aliquet ullamcorper. In tincidunt, purus non sagittis mollis, mauris augue aliquam erat, ut
+        pellentesque lorem eros ut felis. Quisque rutrum odio nibh, rhoncus scelerisque sem ullamcorper vel. Donec
+        consectetur rhoncus fringilla. Cras velit quam, dapibus id leo ut, interdum bibendum eros. Phasellus a consequat
+        turpis. Nullam tempus bibendum mi, non faucibus tellus suscipit et. Pellentesque habitant morbi tristique
+        senectus et netus et malesuada fames ac turpis egestas. Mauris id euismod sem. Vivamus mattis placerat mi, et
+        imperdiet sapien convallis facilisis. Curabitur eget nibh vitae dolor cursus varius ac quis urna. Donec orci
+        arcu, placerat at consectetur non, varius eu ligula.
+        <br><br>
+        Morbi dictum turpis a rhoncus fermentum. Phasellus sit amet massa a magna viverra iaculis id id velit. Proin
+        mollis feugiat nibh sed pretium. Aenean non orci nec dui cursus tempor. Sed molestie pretium erat, eget sodales
+        urna porttitor ornare. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis
+        egestas. Nunc ornare feugiat libero sit amet tempor. Aliquam at leo id enim viverra eleifend. Proin euismod leo
+        nunc, porta egestas lectus viverra a. Sed tincidunt vulputate eros non tempor.
+    </p>
+
+    
+
+    <div>
+        <img id="whiteBoard" src="assets/nekoweb-whiteboard.png">
+        <img id="blogBtn" usemap="#blog-map" src="assets/nekoweb-blog.png">
+        <map name="blog-map" id="blog-map">
+            <area target="_blank" alt="Blog" title="Blog" href="https://kur0shite.nekoweb.org/blog"
+                coords="3,27,16,94,87,74,136,67,191,66,202,48,191,18,150,14,49,18" shape="poly">
+        </map>
+        <img id="creditsBtn" usemap="#credits-map" src="assets/nekoweb-credits.png">
+        <map name="credits-map" id="credits-map" data-micromodal-trigger="modal-credits">
+            <area style="cursor:pointer;" target="" alt="Credits" title="Credits"
+                coords="0,46,7,28,53,17,171,6,272,2,277,20,275,57,161,64,21,73,2,62" shape="poly">
+        </map>
+        <img id="atabookBtn" usemap="#atabook-map"  src="assets/nekoweb-atabook.png">
+        <map name="atabook-map" id="atabook-map" data-micromodal-trigger="modal-atabook">
+            <area  style="cursor:pointer;" target="" alt="Guestbook" title="Guestbook"  coords="22,1,60,1,182,37,162,79,182,84,184,143,139,141,86,135,7,119,14,44,3,34,0,11,5,4" shape="poly">
+        </map>
+        <img id="contactBtn" usemap="#contact-map" src="assets/nekoweb-contact.png">
+        <map name="contact-map" id="contact-map" data-micromodal-trigger="modal-contact">
+            <area  style="cursor:pointer;" target="" alt="Contact me" title="Contact me" coords="1,37,25,51,87,56,79,101,128,103,181,109,181,65,251,59,271,23,268,7,149,0,55,0,7,6" shape="poly">
+        </map>        
+    </div>
+
+
+
+
+    <script>
+        MicroModal.init();
+    </script>
+</body>
+
+</html>

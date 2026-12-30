@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xml:base="https://kur0shite.nekoweb.org/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kur0&#39;s blog</title>
+    <link>https://kur0shite.nekoweb.org/</link>
+    <atom:link href="https://kur0shite.nekoweb.org/feed/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Random stuff here.</description>
+    <language>en</language>
+    <item>
+      <title>This is my first post.</title>
+      <link>https://kur0shite.nekoweb.org/blog/archive/firstpost/</link><description>Trying out 11ty and ego death??</description>
+<pubDate>Tue, 29 Dec 2026 01:29:28 +0800</pubDate>
+      <dc:creator>Kur0</dc:creator>
+      <guid>https://kur0shite.nekoweb.org/blog/archive/firstpost/</guid>
+    </item>
+  </channel>
+</rss>

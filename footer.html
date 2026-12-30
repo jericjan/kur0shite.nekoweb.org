@@ -1,0 +1,50 @@
+<script>
+        function updateClipboard() {
+                navigator.clipboard.writeText('<a href="https://kur0shite.nekoweb.org/"><img src="https://kur0shite.nekoweb.org/assets/button.png" alt="button"></a>').then(
+                        () => {
+                                const btnStat = document.querySelector("#btnCopyStatus")
+                                btnStat.style.display = "inline";
+                                btnStat.innerHTML = "Copied!"
+                                setTimeout(() => {
+                                        btnStat.style.display = "none";
+                                }, 1000)
+                        },
+                        () => {
+                                const btnStat = document.querySelector("#btnCopyStatus")
+                                btnStat.style.display = "inline";
+                                btnStat.innerHTML = "Failed to copy??"
+                                setTimeout(() => {
+                                        btnStat.style.display = "none";
+                                }, 1000)
+                        },
+                );
+        }
+</script>
+<style>
+        #myBtn:hover {
+                transform: scale(1.1)
+        }
+</style>
+<footer>
+        <p>Site stats: <!--# views --> views, <!--# followers --> followers, <!--# updates --> updates.</p>
+        <!--# follow class="follow-frame"-->
+        <a href="https://nekoweb.org/"><img
+                        src="https://nekoweb.org/assets/buttons/button11.gif"></a><!-- button by milkyway.moe -->
+        <p>Link to me:</p>
+        <div class="flex-center-horizontal">
+                <img id="myBtn" onclick="updateClipboard()" style="cursor:pointer;display: inline;"
+                        src="assets/button.png" Title="Click to copy!">
+                <p id="btnCopyStatus" style="display: none;margin: 0px 0px 0px 10px;">bottom text</p>
+        </div>
+        <p>Some cool peeps:</p>
+        <a href="https://first-sound.moe"><img src="https://file.garden/Z3nf4eZzZUtRPfhK/new%20top/first_sound.png"
+                        alt="button"></a>
+        <a href="https://electric-tenshi.nekoweb.org/"><img
+                        src="https://file.garden/Z3nf4eZzZUtRPfhK/stuff/wvdtkw.gif"></a>
+        <a href="https://i-eat.rocks"><img src="https://i-eat.rocks/images/ui/ieatrocks.png" alt="i-eat.rocks" /></a>
+        <a href="https://cageygames.nekoweb.org/"><img src="https://cageygames.nekoweb.org/img/button.png" width="88"
+                        height="31" alt="CageyGames: strange indie games"></a>
+        <a href="https://felixfever.nekoweb.org/"><img src="https://felixfever.nekoweb.org/88.png"></a>                        
+        <a href="https://0dd.nekoweb.org/"><img src="https://0dd.nekoweb.org/homepg_assest/button-88x31(1).gif" width="88" height="31"></a>
+        <a href="https://orojunestar.nekoweb.org/"><img src="https://orojunestar.nekoweb.org/main/junestar button.gif"></a>
+</footer>

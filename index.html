@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
+
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <script src="https://u.widget.st/ar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/audiomotion-analyzer@4"></script>
+    <script src="https://unpkg.com/micromodal/dist/micromodal.min.js"></script>
+    <title>Yo I'm Kur0!</title>
+    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="retro-scroll.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <div class="body-box center-align">
+
+        <h2>
+            Welcome to Kur0's page!
+        </h2>
+        <p>In the age of AI, I've come to realize that I've relied on it way too much lately. As a challenge,
+            anything I
+            do on this site (and related sites) will be entirely hand-made. Primarily designed for PC.</p>
+        <p><small style="color: #909090;">Psst... Click the eye...</small></p>
+        <div style="position:relative">
+            <div id="app"></div>
+            <!-- Image below is art from r-906's Psi MV -->
+            <img src="psi-interlaced.png" usemap="#image-map" id="psi">
+            <map name="image-map" id="image-map">
+                <area style="cursor:pointer;" alt="Open your mind" title="Open your mind" coords="183,177,44"
+                    shape="circle">
+            </map>
+        </div>
+        <div id="audioMotionDiv">
+        </div>
+    </div>
+    <div class="body-box flex-center-vertical">
+
+        <div class="flex-center-horizontal xl-flex-vert" style="gap:55px">
+            <ws-widget type="navlinkads" iid="39354" embed="iframe" width="180px" height="180px"></ws-widget>
+            <div class="two-by-two">
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+            </div>
+            <ws-widget id="chatBox" type="chat" iid="39352" width="400px" height="500px"></ws-widget>
+            <ws-widget type="navlinkads" iid="39354" embed="iframe" width="180px" height="180px"></ws-widget>
+            <div class="two-by-two">
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+                <ws-widget type="navlinkads" iid="39354" embed="iframe" width="90px" height="90px"></ws-widget>
+            </div>
+        </div>
+        <div class="flex-top-horizontal sm-flex-vert">
+            <div class="jersey-15-regular center-align">
+                <h2>My 5 Recently Played Steam Games:</h2>
+                <ws-widget type="steam-tools" iid="39355" embed="script"></ws-widget>
+            </div>
+            <div class="center-align">
+                <h2>To-Do:</h2>
+                <ul>
+                    <li>custom cursor icons</li>
+                    <li>sound effects?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREDITS!!!! -->
+    <div id="modal-credits" aria-hidden="true" class="modal">
+        <div tabindex="-1" class="modal-bg" data-micromodal-close>
+            <div role="dialog" class="modal-inner" aria-modal="true" aria-labelledby="modal-1-title">
+                <header>
+                    <h2 class="modal-header" id="modal-1-title" style="display: inline;">
+                        CREDITS!
+                    </h2>
+                    <button aria-label="Close modal" class="modal-close" data-micromodal-close></button>
+                </header>
+                <div id="modal-1-content">
+                    <ul>
+                        <li><a href="https://nekoweb.org/">Nekoweb</a> for hosting the site</li>
+                        <li><a href="https://widget.st/">Widget Star</a> for the various widgets</li>
+                        <li><a href="https://github.com/captbaritone/webamp">webamp</a> for the Winamp audio player</li>
+                        <li><a href="https://micromodal.vercel.app/#usage">Micromodal.js</a> for the modal library</li>
+                        <li><a href="https://audiomotion.dev">audioMotion-analyzer</a> for the audio spectrum analyzer
+                        </li>
+                        <li><a href="https://layouts.spacehey.com/layout?id=27112">Madoque&#39;s retro scroll CSS</a>
+                            for the retro scroll bar</li>
+                        <li><a href="https://www.11ty.dev/">11ty</a> for generating the blogs</li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ATABOOK -->
+    <div id="modal-atabook" aria-hidden="true" class="modal">
+        <div tabindex="-1" class="modal-bg" data-micromodal-close>
+            <div role="dialog" class="modal-inner" aria-modal="true" aria-labelledby="modal-1-title">
+                <header>
+                    <h2 class="modal-header" id="modal-1-title" style="display: inline;">
+                        My Guestbook
+                    </h2>
+                    <button aria-label="Close modal" class="modal-close" data-micromodal-close></button>
+                </header>
+                <div id="modal-1-content">
+                    <iframe width="100%" height="600px" src="https://kur0shite.atabook.org/" title="Atabook"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="modal-contact" aria-hidden="true" class="modal">
+        <div tabindex="-1" class="modal-bg" data-micromodal-close>
+            <div role="dialog" class="modal-inner" aria-modal="true" aria-labelledby="modal-1-title">
+                <header>
+                    <h2 class="modal-header" id="modal-1-title" style="display: inline;">
+                        Contact Me!
+                    </h2>
+                    <button aria-label="Close modal" class="modal-close" data-micromodal-close></button>
+                </header>
+                <div id="modal-1-content">
+                    <ws-widget type="contact" iid="39821">
+                        <form style="display: flex; flex-direction: column; gap: 10px;">
+                          <input name="name" placeholder="Your name">
+                          <input type="email" name="email" placeholder="Your email">
+                          <textarea name="message" placeholder="Your message"></textarea>
+                          <button type="submit">Send</button>
+                        </form>
+                      </ws-widget>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body-box flex-evenly-horizontal lg-flex-vert">
+        <div class="flex-center-vertical">
+            <div id="ronaldoCaption">
+                <p>me when i have <!--# followers --> follower(s)</p>
+            </div>
+            <img id="ronaldoGif" src="ronaldo-award.gif">
+        </div>
+
+        <div style="width: 538px; height: 364px;">
+            <img id="whiteBoard" src="assets/nekoweb-whiteboard.png">
+            <img id="blogBtn" usemap="#blog-map" src="assets/nekoweb-blog.png">
+            <map name="blog-map" id="blog-map">
+                <area target="_blank" alt="Blog" title="Blog" href="https://kur0shite.nekoweb.org/blog"
+                    coords="3,27,16,94,87,74,136,67,191,66,202,48,191,18,150,14,49,18" shape="poly">
+            </map>
+            <img id="creditsBtn" usemap="#credits-map" src="assets/nekoweb-credits.png">
+            <map name="credits-map" id="credits-map" data-micromodal-trigger="modal-credits">
+                <area style="cursor:pointer;" target="" alt="Credits" title="Credits"
+                    coords="0,46,7,28,53,17,171,6,272,2,277,20,275,57,161,64,21,73,2,62" shape="poly">
+            </map>
+            <img id="atabookBtn" usemap="#atabook-map"  src="assets/nekoweb-atabook.png">
+            <map name="atabook-map" id="atabook-map" data-micromodal-trigger="modal-atabook">
+                <area  style="cursor:pointer;" target="" alt="Guestbook" title="Guestbook"  coords="22,1,60,1,182,37,162,79,182,84,184,143,139,141,86,135,7,119,14,44,3,34,0,11,5,4" shape="poly">
+            </map>
+            <img id="contactBtn" usemap="#contact-map" src="assets/nekoweb-contact.png">
+            <map name="contact-map" id="contact-map" data-micromodal-trigger="modal-contact">
+                <area  style="cursor:pointer;" target="" alt="Contact me" title="Contact me" coords="1,37,25,51,87,56,79,101,128,103,181,109,181,65,251,59,271,23,268,7,149,0,55,0,7,6" shape="poly">
+            </map>        
+        </div>
+    </div>
+
+    <!-- webamp and audiomotion -->
+    <script type="module">
+        import Webamp from "https://unpkg.com/webamp@^2/butterchurn";
+        const webamp = new Webamp({
+            initialTracks: [
+                {
+                    metaData: {
+                        artist: "Petite Meller",
+                        title: "High Forever (Marlon Hoffstadt Remix)",
+                    },
+                    // NOTE: Your audio file must be served from the same domain as your HTML
+                    // file, or served with permissive CORS HTTP headers:
+                    // https://docs.webamp.org/docs/guides/cors
+                    url: "High Forever (Marlon Hoffstadt Remix).webm",
+                },
+            ],
+            windowLayout: {
+                main: {
+                    position: { top: 0, left: 0 },
+                    shadeMode: false,
+                    closed: false,
+                },
+                equalizer: {
+                    position: { top: 130, left: 0 },
+                    shadeMode: false,
+                    closed: false,
+                },
+                playlist: {
+                    position: { top: 330, left: 478 },
+                    shadeMode: true,
+                    // Number of additional sprites by which to expand the window.
+                    size: { extraHeight: 1, extraWidth: 10 },
+                    closed: false,
+                },
+                milkdrop: {
+                    position: { top: 0, left: 1000 },
+                    size: { extraHeight: 7, extraWidth: 9 },
+                }
+            },
+        });
+        document.querySelector("#image-map").addEventListener("click", (e) => {
+            const app = document.getElementById("app");
+            app.style.display = "block";
+            document.getElementById("audioMotionDiv").style.display = "block";
+            webamp.renderInto(app);
+            webamp.play();
+        }, { once: true });
+        window.webamp = webamp;
+
+        function drawCallback() {
+            const bassEnergy = window.audioMotion.getEnergy('bass');
+            let baseSize = 1;
+            let growSize = baseSize * 4;
+            const psi = document.querySelector("#psi");
+            let newVal = baseSize + growSize * bassEnergy;
+            psi.style.filter = `saturate(${newVal})`
+
+            baseSize = 1;
+            growSize = baseSize * 0.1;
+            newVal = baseSize + growSize * bassEnergy;
+            psi.style.transform = `scale(${newVal})`
+
+        }
+
+
+        const audioMotion = new AudioMotionAnalyzer(
+            document.querySelector("#audioMotionDiv"),
+            {
+                onCanvasDraw: drawCallback,
+                mode: 6,
+                alphaBars: false,
+                ansiBands: true,
+                barSpace: .5,
+                channelLayout: 'single',
+                colorMode: 'gradient',
+                frequencyScale: 'log',
+                gradient: 'classic',
+                ledBars: true,
+                lumiBars: false,
+                maxFreq: 20000,
+                minFreq: 25,
+                mirror: 0,
+                radial: false,
+                reflexRatio: 0,
+                showBgColor: true,
+                showPeaks: true,
+                trueLeds: true,
+                volume: 0,
+                source: webamp.media._source._source
+            }
+        );
+        window.audioMotion = audioMotion;
+    </script>
+
+    <!--# include file="footer.html" -->
+    <script>
+        MicroModal.init();
+        const bg = new Image();
+        bg.src = "mosh-full.webp"
+        bg.decode().then(() => {
+            document.body.classList.add("bg-loaded")
+        })
+    </script>
+</body>
+
+</html>

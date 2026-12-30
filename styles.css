@@ -1,0 +1,324 @@
+html {
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+    cursor: url("cursor.png"), auto;
+}
+
+body {
+    /* background-image: url("mosh-full.webp"); */
+    background: black;
+    background-size: cover;
+    margin: 0px;
+    padding: 0px;
+}
+
+footer {
+    color: white;
+    background: linear-gradient(#000000, #252525);
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-bottom: 0px;
+    padding: 10px;
+}
+
+body.bg-loaded {
+    background-image: url("mosh-full.webp");
+}
+
+.unkempt-regular {
+    font-family: "Unkempt", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.unkempt-bold {
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.jersey-15-regular {
+    font-family: "Jersey 15", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.body-box {
+    color: white;
+    background-color: #000000ed;
+    border-radius: 16px;
+    margin: 41px;
+    padding: 31px;
+}
+
+.follow {
+    background-color: black;
+}
+
+.center-align {
+    text-align: center;
+}
+
+#app {
+    height: 100%;
+    position: absolute;
+    width: 100%;
+    display: none;
+}
+
+#psi {
+    transition: filter 0.2s ease;
+}
+
+body:has(#image-map:hover) #psi {
+    animation: tilt-shaking 0.15s infinite;
+    filter: saturate(7)
+}
+
+.flex-center-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes tilt-shaking {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0eg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.two-by-two {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.flex-center-horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.flex-top-horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.flex-evenly-horizontal {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+a {
+    color: #65ede6;
+}
+
+#audioMotionDiv {
+    height: 200px;
+    display: none;
+}
+
+#ronaldoCaption {
+    color: black;
+    background-color: white;
+    width: 500px;
+    text-align: center;
+    font-size: 34px;
+}
+
+#ronaldoGif {
+    width: 500px;
+}
+
+#chatBox .chat-message {
+    color-scheme: dark;
+}
+
+/* ========= whiteboard ========== */
+#whiteBoard {
+    position: absolute;
+    z-index: 0;
+}
+
+#blogBtn {
+    position: relative;
+    top: 26px;
+    left: 33px;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+#blogBtn:has(~ #blog-map:hover) {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+#creditsBtn {
+    position: relative;
+    top: 25px;
+    left: 19px;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+#creditsBtn:has(~ #credits-map:hover) {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+#atabookBtn {
+    position: relative;
+    top: 18px;
+    left: 37px;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#atabookBtn:has(~ #atabook-map:hover) {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+#contactBtn {
+    position: relative;
+    top: 23px;
+    left: 46px;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#contactBtn:has(~ #contact-map:hover) {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+/* ================ */
+
+/* ============== MODALS ================= */
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    color: white;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    margin: 0;
+    padding: 0;
+    z-index: 999;
+}
+
+.modal.is-open {
+    display: block;
+}
+
+.modal-close:before {
+    content: "\2715";
+}
+
+.modal-close {
+    width: 25px;
+    height: 25px;
+    color: white;
+    background-color: #f0161600;
+    border: 0;
+    font-size: 18px;
+    font-weight: bolder;
+}
+
+.modal-bg {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.301);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-header {
+    display: inline;
+    margin: 0px 0px 20px 0px;
+}
+
+.modal-inner {
+    background-color: #202020;
+    width: 50vw;
+    padding: 32px;
+    border-radius: 19px;
+}
+
+.modal header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+/* ============ */
+
+/* XS */
+@media (max-width: 575px) {
+    .body-box {
+        margin: 0;
+        border-radius: 0;
+        margin-left: 3px;
+        margin-right: 3px;
+    }
+
+    #ronaldoCaption, #ronaldoGif {
+        width: 100vw;
+    }
+
+    div:has(> #whiteBoard) {
+        transform: scale(0.7);
+    }
+}
+
+@media (max-width: 767px) {
+    .sm-flex-vert {
+        flex-direction: column!important;
+        align-items: center;
+    }
+}
+
+@media (max-width: 1199px) {
+    .lg-flex-vert {
+        flex-direction: column!important;
+        align-items: center;
+    }
+}
+
+@media (max-width: 1399px) {
+    .xl-flex-vert {
+        flex-direction: column!important;
+    }
+}
