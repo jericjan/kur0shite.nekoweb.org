@@ -1,12 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Not found.</title>
-</head>
-<body>
-    Page was not found.
-</body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+	  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .text {
+		    font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
+  font-style: normal;
+        position: absolute;
+        color: white;
+        text-shadow: -1px 1px 8px black;
+        font-size: 83px;
+        backdrop-filter: blur(16px);
+        padding: 20px;
+   		top: 50%;
+    	transform: translateY(-50%);
+    margin: 0;		  
+		  display: none;
+      }
+
+      #enter-div {
+        position: absolute;
+        background: black;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 200px;
+      }
+
+      #enter {
+  font-family: "Michroma", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+        transition: transform 0.3s linear(0, -0.008 4.1%, -0.035 8.3%, -0.179 21.1%, -0.216 25.3%, -0.228 29.5%, -0.208 33.3%, -0.121 38.2%, 0.036 42.7%, 0.261 46.8%, 0.881 55.6%, 1.058 59.7%, 1.172 64.1%, 1.222 68.6%, 1.228 71.1%, 1.221 73.7%, 1.183 78.5%, 1.034 91.8%, 1.008 95.9%, 1);
+      }
+
+      #enter:hover {
+        transform: scale(1.1);
+        cursor: pointer;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
+
+  </head>
+  <body>
+    <div id="enter-div">
+      <div id="enter">
+        ENTER
+      </div>
+    </div>
+    <div style="
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            ">
+      <h1 class="text">404 Not Found</h1>
+    </div>
+
+    <div id="player"></div>
+    <script>
+      // 2. This code loads the IFrame Player API code asynchronously.
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      var firstScriptTag = document.getElementsByTagName("script")[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+      // 3. This function creates an <iframe> (and YouTube player)
+      //    after the API code downloads.
+      var player;
+
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player("player", {
+          height: "100%",
+          width: "100%",
+          videoId: "efXqozK4A40",
+          playerVars: {
+            playsinline: 1,
+            start: 172,
+            controls: 0,
+			loop: 1,
+			playlist: 'efXqozK4A40'
+          },
+          events: {
+            onReady: onPlayerReady,
+            onStateChange: onPlayerStateChange,
+          },
+        });
+      }
+      const {
+        animate, createDraggable, spring
+      } = anime;
+
+		let rotations = 0;
+		document.querySelector(".text").addEventListener("mouseup", () => {
+			rotations++;
+			  animate('.text', {
+				rotate: rotations * 360,
+				ease: 'out(4)',
+				duration: 1500,
+			  });
+
+		})
+
+		
+      function animate404() {
+        animate(".text", {
+          top: {
+			  from: '100%',
+            to: '50%',
+            duration: 1000,
+			  ease: 'outBack(3.22)'
+          },
+			opacity: {from: 0, to: 1, duration: 1200},			
+			transform: {from: "translateY(-50%) scale(0.5) rotate(23deg)", to: "translateY(-50%) scale(1) rotate(0deg)", ease: 'outBack(4.53)'  },
+			onBegin: self => {
+				self.targets[0].style.display = "block";
+
+		
+			},
+			onComplete: self => {
+		const height = document.querySelector(".text").clientHeight;				
+				console.log(`height: ${height}`);
+		createDraggable('.text', {
+		  container: [-100, 20, 0, -20],
+		  releaseEase: spring({ bounce: .7 })
+		});
+			}
+        });
+      }
+      // 4. The API will call this function when the video player is ready.
+      function onPlayerReady(event) {
+        event.target.seekTo(172.15, true);
+        event.target.pauseVideo();
+        enter = document.querySelector("#enter");
+        enter.onclick = function() {
+          animate(enter.parentElement, {
+            opacity: [{
+              from: 1,
+              to: 0,
+              ease: 'inOut(3)',
+              duration: 1000
+            }, ],
+            onComplete: self => {
+              enter.parentElement.style.display = "none";
+              animate404();
+            }
+          });
+          event.target.playVideo();
+        };
+      }
+      var done = false;
+
+      function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.PLAYING && !done) {
+          done = true;
+        }
+      }
+      document.addEventListener("keydown", (event) => {
+        console.log(`Key pressed: ${event.key} | Physical code: ${event.code}`);
+        if (event.key === "a") {
+          player.seekTo(99.92, true);
+        }
+        if (event.key === "s") {
+          player.seekTo(122.26, true);
+        }
+        if (event.key === "d") {
+          player.seekTo(172.15, true);
+        }
+        if (event.code == "Space") {
+          player.getPlayerState() == 1 ? player.pauseVideo() : player.playVideo();
+        }
+      });
+    </script>
+
+  </body>
 </html>

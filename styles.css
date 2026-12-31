@@ -285,6 +285,11 @@ a {
 
 /* ============ */
 
+li {
+    text-align: left;
+}
+
+
 /* XS */
 @media (max-width: 575px) {
     .body-box {
